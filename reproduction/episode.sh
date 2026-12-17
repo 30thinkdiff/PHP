@@ -12,8 +12,9 @@ mkdir "$EPISODE"
 echo "$EPISODE"
 if pgrep -fa '^python[0-9.]* .*holosoma.*/run_(policy|sim).py'; then echo "active process"; exit 2; fi
 args=()
+export PHP_TERRAIN=terrain-load-step
 case $TERRAIN in
-  plane) args+=(terrain:terrain-locomotion-plane);;
+  plane) export PHP_TERRAIN=terrain-locomotion-plane;;
   default) ;;
   /*) args+=(--terrain.terrain-term.obj-file-path "$TERRAIN"); sha256sum "$TERRAIN" >"$EPISODE/mesh.sha256";;
   *) exit 2;;

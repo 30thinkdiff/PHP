@@ -28,7 +28,7 @@ rm -f /dev/shm/depth_img_shm 2>/dev/null || true
 python "$HOLOSOMA_ROOT/src/holosoma/holosoma/run_sim.py" robot:g1-29dof \
     sensor.d435i_front_depth:g1-d435i-front-depth \
     plugin.depth:depth-shm-d435i \
-    terrain:terrain-load-step \
+    "terrain:${PHP_TERRAIN:-terrain-load-step}" \
     --robot.asset.xml-file g1/g1_29dof_halfspherehand.xml \
     --simulator.config.bridge.enabled=True \
     --simulator.config.sim.fps=500 \
