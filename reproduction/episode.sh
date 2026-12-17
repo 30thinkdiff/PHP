@@ -31,7 +31,7 @@ fi
   git status --short
   sha256sum "$BACKBONE" "$STUDENT"
   echo student-assets-v1
-  printf 'PHP_GANTRY=%q POSE=%q SEED=%q DURATION=%q TERRAIN=%q COMMANDS=%q LOWER=%q bash reproduction/episode.sh n' "${PHP_GANTRY:-clear}" "${POSE:-}" "$SEED" "$DURATION" "$TERRAIN" "$COMMANDS" "${LOWER:-1.1}"
+  printf 'PHP_GANTRY=%q POSE=%q SEED=%q DURATION=%q TERRAIN=%q COMMANDS=%q LOWER=%q bash reproduction/episode.sh\n' "${PHP_GANTRY:-clear}" "${POSE:-}" "$SEED" "$DURATION" "$TERRAIN" "$COMMANDS" "${LOWER:-1.1}"
   nvidia-smi --query-gpu=name,driver_version --format=csv
 } >"$EPISODE/meta"
 for env in hsmujoco hsinference; do

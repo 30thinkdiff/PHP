@@ -1,6 +1,6 @@
 # PHP 公开学生策略复现报告
 
-2026-12-17，单张 RTX 3090。**官方双进程闭环已跑通。默认障碍场两次均未完成全程。** 平地上能起步、改变方向与速度并最终停稳，但一次高速转站立后又移动了约 15 m。不要把站立指令当作紧急制动。
+> **2026-12-17 17:05 更正。旧轮次存在吊架残力，撤回先前的 6/8、停车距离及偏航等策略能力结论。** 旧记录保留作故障证据。[吊架对照和新视频](gantry.md)优先于本页历史统计。当前 run.sh / gui.sh 默认显式清力，直接调用上游 run_php_sim.sh 不含修复。
 
 [过程、故障和模型接口](progress.md) · [关节顺序、增益、姿态与实测 ONNX 输出](interface.json) · [每次指标](results/) · [抽帧验证与 MP4 哈希](results/checks.json)
 
@@ -47,7 +47,7 @@ ssh -p 38794 root@connect.nmb2.seetacloud.com 'cat /root/autodl-tmp/php/cache/se
 
 在远端 src 目录执行 `bash reproduction/gui.sh sim`，另一终端在深度创建后执行 `bash reproduction/gui.sh policy`。TurboVNC Viewer 连 `127.0.0.1::15904`。默认平地，用 `PHP_TERRAIN=terrain-load-step bash reproduction/gui.sh sim` 切换官方场。鼠标移至 Viewer，按 8 逐步下放至接地，本次约 11 次，9 释放。移至旁边的策略终端按 ] 启动，w/s 前后、a/d 左右 45°、q/e 左右 90°，= 切速后重新给方向，松键或 z 请求站立。o 为阻尼，可能倒地，i 恢复刚性姿态。Backspace 重置仿真，完全重置历史需重启双进程。关闭时用 Ctrl+C 结束两个终端；Viewer 退出时 GUI 包装器也通知策略退出。gui_check.py 仅用于空闲专用测试显示器，会注入按键。
 
-## 证据与评价方法
+## 旧数据归档与评价方法（受残力影响）
 
 | 运行目录（均在 /root/autodl-tmp/php/runs） | 结果 | 策略 Hz | 含预处理的推理 p50 / p95 ms | 采样显存 MiB |
 |---|---|---:|---:|---:|
@@ -55,14 +55,14 @@ ssh -p 38794 root@connect.nmb2.seetacloud.com 'cat /root/autodl-tmp/php/cache/se
 | 20261217-162538-course | 低速 25 s，通过前两块，第三块偏离 | 50.00 | 3.77 / 4.12 | 130 |
 | 20261217-162757-fastcourse | 高速 18 s，首障偏离 | 50.00 | 3.72 / 4.20 | 130 |
 
-每轮 physics.mp4 使用 25 fps 仿真时间，后处理渲染现场记录的 MuJoCo 模型和物理状态。无需复制视频到本地，有 SSH 和 ffplay 时可在本机运行 `bash reproduction/watch.sh flat`，另可用 course、fast 或完整目录名。本地未保存整段视频。
+每轮 physics.mp4 使用 25 fps 仿真时间，后处理渲染现场记录的 MuJoCo 模型和物理状态。无需复制视频到本地，有 SSH 和 ffplay 时可在本机运行 `bash reproduction/watch.sh flat`，另可用 course、stock 或完整目录名，flat 和 course 已指向清力后的录像。本地未保存整段视频。
 
 - meta 记录开始、代码版本、模型 SHA、命令和结束。原始环境及日志均位于该轮目录。sim.jsonl 每行依次为单调时钟、仿真时间、吊架状态、qpos、qvel、ctrl、接触几何对及距离；geoms.json 记录几何对应的身体。policy.jsonl 为时钟、相对秒、指令、推理毫秒、深度最小/最大/均值、接收状态、裁剪后的网络动作与最终目标。onnx_inputs.npz 保存实际输入。视频不是 Viewer 屏幕录制。
 - 物理与推理独立以墙钟调度，相同种子仍有时序差异。100 Hz 状态日志可能漏掉短接触。resources 每约 0.5 s 采样，RSS 按进程相加可能重复计共享页，GPU 是整卡采样峰值，CPU 是相邻有效采样估计的核数中位数。单线程 ORT、记录及断言都计入闭环延时。不是硬实时保证。
 - 单障碍要求骨盆通过障碍中心截面内，超过远边 0.25 m 后脚接地、骨盆低于 1.12 m、基座竖轴投影大于 0.7，随后 1 s 未出现基座离地小于 0.4 m 或竖轴投影小于 0.25。通行时刻从策略启动到满足落地条件。此规则允许手、膝接触，不能证明动作自然或冲击合理。默认场全程要求依次通过全部障碍，单次足部落地无法证明后续也成功。
 - 默认场低速两次右踝接触并在 7.97、11.36 s 达到通过条件，第三块偏离。高速首障横向偏移 1.20 m，未接触。平地 10 s 独立纯站立检查末秒速度 0.0023 m/s。行进中切站立比原地保持难得多。停止定义为首次有 1 s 内至少 95% 的水平速度采样低于 0.1 m/s。
 
-## 单障碍探索
+## 历史单障碍探索（作废）
 
 在 src 执行 `source reproduction/env.sh; php_egl; "$W/envs/hsmujoco/bin/python" reproduction/sweep.py`。可在末尾追加单个名称。标准场为 1×1.5 m 封闭箱体，中心 x=5 m，高 0.38 m，站立 2 s 后低速前行 10 s。以下 8 项一次性执行，种子 42，每项仅一个样本。
 
@@ -79,7 +79,7 @@ ssh -p 38794 root@connect.nmb2.seetacloud.com 'cat /root/autodl-tmp/php/cache/se
 
 6/8 只描述这批条件。8 轮监测窗口共约 241 s，不含离线编码。仿真约 500 Hz，策略 49.57–50.00 Hz，单轮峰值 RSS 1328–1347 MiB，CPU 中位 1.27–1.33 核，显存峰值 130–265 MiB。保留全部失败，不能从单次 58 cm 失败与 76 cm 成功推断高度趋势。
 
-## 原始资产和单独的初态测试
+## 历史资产和初态测试（作废）
 
 - Holosoma 自带 terrain_slope.obj 沿 +Y 方向布置。以 (0,−3,0.8) 和初始偏航 90° 起步，2 s 前行，6 s 站立。第 5.08–5.83 s 检出斜面接触，6.67–6.83 s 检出平台接触，末端 y=7.76 m 超出地面边界 7.42 m。未安全停止。没有套用沿 X 的箱体验收。
 - [官方动作匹配资产](https://github.com/amazon-far/php_parkour/releases/tag/motion-matching-assets-v1)中的 climb_58、climb_76 原始 box.obj 无地板。用 assets.py 仅平移 XY 中心至 (5,0)，补单独地板；Z 和朝向不变。两轮均偏离中心截面，y 分别 −0.610、−1.178 m，前者有左膝接触，后者有左髋和左手接触。原始障碍形状的测试与论文完整场景有区别。这也限制了宽箱成功案例可支持的结论。

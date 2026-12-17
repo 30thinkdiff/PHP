@@ -17,6 +17,10 @@ for path in sys.argv[1:]:
     inputs=np.load(d/"onnx_inputs.npz")
     rows=list(map(json.loads,(d/"policy.jsonl").read_text().splitlines()))
     states=list(map(json.loads,(d/"sim.jsonl").read_text().splitlines()))
+    if len(states[0]) > 7 and "PHP_GANTRY=clear" in (d/"meta").read_text():
+        force=np.asarray([s[7][:3] for s in states if not s[2]])
+        if not force.size or not np.all(force==0):
+            raise RuntimeError("Gantry release failed: residual force detected after disable")
     t=np.array([s[0] for s in states])
     errors=[]
     assert len(rows)==len(inputs["depth"])==len(inputs["obs"])

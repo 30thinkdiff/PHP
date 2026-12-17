@@ -1,0 +1,152 @@
+{
+  "run": "20261217-170121-ab_stock",
+  "sha": "0ce9ef868a9da6a3487ab01b5c889eaf6d4a86fc",
+  "duration_s": 26.0312,
+  "steps": 1302,
+  "policy_hz": 50.0032,
+  "sim_hz": 500.0,
+  "wall_s": 44.9816,
+  "infer_ms_p50_p95": [
+    4.0832,
+    4.6383
+  ],
+  "depth_range": [
+    -0.5179,
+    0.5
+  ],
+  "peak_gpu_MiB": 210.0,
+  "peak_gpu_pct": 3.0,
+  "peak_rss_MiB": 1348.9492,
+  "median_cpu_cores": 1.3743,
+  "last_xyz": [
+    17.6896,
+    6.0115,
+    0.7891
+  ],
+  "min_z": 0.7333,
+  "last_speed": 0.0051,
+  "fall_s": null,
+  "segments": [
+    {
+      "command": 0,
+      "t": 0.0,
+      "xy": [
+        -0.0663,
+        0.0004
+      ],
+      "delta": [
+        -0.0127,
+        0.0439
+      ],
+      "vxy0": [
+        -0.1301,
+        0.0009
+      ],
+      "median_speed": 0.0776
+    },
+    {
+      "command": 1,
+      "t": 2.0185,
+      "xy": [
+        -0.0793,
+        0.0438
+      ],
+      "delta": [
+        1.0217,
+        -0.0814
+      ],
+      "vxy0": [
+        -0.029,
+        -0.0577
+      ],
+      "median_speed": 0.6004
+    },
+    {
+      "command": 2,
+      "t": 4.0183,
+      "xy": [
+        0.9509,
+        -0.0392
+      ],
+      "delta": [
+        1.1793,
+        0.2039
+      ],
+      "vxy0": [
+        0.8457,
+        -0.1561
+      ],
+      "median_speed": 1.2117
+    },
+    {
+      "command": 1,
+      "t": 5.0183,
+      "xy": [
+        2.1413,
+        0.1684
+      ],
+      "delta": [
+        1.2082,
+        0.4465
+      ],
+      "vxy0": [
+        1.1188,
+        0.3699
+      ],
+      "median_speed": 1.2888
+    },
+    {
+      "command": 6,
+      "t": 6.0183,
+      "xy": [
+        3.3607,
+        0.6181
+      ],
+      "delta": [
+        2.776,
+        1.1568
+      ],
+      "vxy0": [
+        1.1169,
+        0.3212
+      ],
+      "median_speed": 1.4129
+    },
+    {
+      "command": 0,
+      "t": 8.0183,
+      "xy": [
+        6.1553,
+        1.7832
+      ],
+      "delta": [
+        11.5343,
+        4.2283
+      ],
+      "vxy0": [
+        1.8702,
+        0.8262
+      ],
+      "median_speed": 0.6336
+    }
+  ],
+  "obstacles": [],
+  "stop_delay": 12.3301,
+  "stop_distance": 12.3414,
+  "changed_frames": 260,
+  "check": {
+    "run": "20261217-170121-ab_stock",
+    "samples": 50,
+    "max_abs_latent_action_target_history": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "median_nearest_joint_mae_rad": 0.0025554783833995863,
+    "provider": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "video_sha256": "fb9311e7a35e5a5941ddc31786f6dc2613e6484de6e8965d2adcbb8c3b5c8096"
+}

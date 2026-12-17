@@ -1,0 +1,138 @@
+[
+  {
+    "run": "20261217-162428-fullflat",
+    "sha": "52bb8f648883b808a41efa2c123a6f12e955dc7a",
+    "gravity_z": -9.81,
+    "mass_kg": 33.591142000000005,
+    "max_no_contact_s": 0.66,
+    "flight_accel_z": -3.121,
+    "stop_delay_s": 14.86,
+    "stop_distance_m": 14.9595,
+    "final_xyz": [
+      20.7473,
+      4.1113,
+      0.7863
+    ],
+    "fall_s": null,
+    "sim_hz": 500.0052,
+    "policy_hz": 50.0014,
+    "tilt_p95_deg_2_8": 21.907,
+    "no_contact_pct_2_8": 45.17
+  },
+  {
+    "run": "20261217-162538-course",
+    "sha": "52bb8f648883b808a41efa2c123a6f12e955dc7a",
+    "gravity_z": -9.81,
+    "mass_kg": 33.591142000000005,
+    "max_no_contact_s": 1.71,
+    "flight_accel_z": -3.132,
+    "stop_delay_s": null,
+    "stop_distance_m": null,
+    "final_xyz": [
+      42.2907,
+      4.826,
+      0.8081
+    ],
+    "fall_s": null,
+    "sim_hz": 499.985,
+    "policy_hz": 50.0008,
+    "tilt_p95_deg_2_8": 24.56,
+    "no_contact_pct_2_8": 54.33
+  },
+  {
+    "run": "20261217-170121-ab_stock",
+    "sha": "0ce9ef868a9da6a3487ab01b5c889eaf6d4a86fc",
+    "gravity_z": -9.81,
+    "mass_kg": 33.591142000000005,
+    "max_no_contact_s": 0.59,
+    "flight_accel_z": -3.125,
+    "stop_delay_s": 12.3301,
+    "stop_distance_m": 12.3414,
+    "final_xyz": [
+      17.6896,
+      6.0115,
+      0.7891
+    ],
+    "fall_s": null,
+    "sim_hz": 500.0,
+    "policy_hz": 50.0032,
+    "samples": 2606,
+    "residual_min_N": [
+      6.4395518668609855,
+      -0.040462578767193606,
+      224.47531259798973
+    ],
+    "residual_max_N": [
+      6.4395518668609855,
+      -0.040462578767193606,
+      224.47531259798973
+    ],
+    "weight_offset_pct": 68.12,
+    "tilt_p95_deg_2_8": 20.234,
+    "no_contact_pct_2_8": 47.17
+  },
+  {
+    "run": "20261217-170222-ab_clear",
+    "sha": "0ce9ef868a9da6a3487ab01b5c889eaf6d4a86fc",
+    "gravity_z": -9.81,
+    "mass_kg": 33.591142000000005,
+    "max_no_contact_s": 0.12,
+    "flight_accel_z": -9.835,
+    "stop_delay_s": 1.2197,
+    "stop_distance_m": 1.3569,
+    "final_xyz": [
+      6.2555,
+      3.2995,
+      0.7854
+    ],
+    "fall_s": null,
+    "sim_hz": 500.01,
+    "policy_hz": 50.0012,
+    "samples": 2606,
+    "residual_min_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "residual_max_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "weight_offset_pct": 0.0,
+    "tilt_p95_deg_2_8": 25.685,
+    "no_contact_pct_2_8": 4.67
+  },
+  {
+    "run": "20261217-170319-ab_course",
+    "sha": "0ce9ef868a9da6a3487ab01b5c889eaf6d4a86fc",
+    "gravity_z": -9.81,
+    "mass_kg": 33.591142000000005,
+    "max_no_contact_s": 0.2,
+    "flight_accel_z": -9.794,
+    "stop_delay_s": null,
+    "stop_distance_m": null,
+    "final_xyz": [
+      15.6431,
+      0.9901,
+      0.7675
+    ],
+    "fall_s": 18.0354,
+    "sim_hz": 500.0025,
+    "policy_hz": 49.9976,
+    "samples": 2504,
+    "residual_min_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "residual_max_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "weight_offset_pct": 0.0,
+    "tilt_p95_deg_2_8": 11.203,
+    "no_contact_pct_2_8": 2.67
+  }
+]
