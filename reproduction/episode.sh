@@ -72,6 +72,7 @@ pol=$!
 while kill -0 "$pol" 2>/dev/null && kill -0 "$sim" 2>/dev/null; do sleep .25; done
 test -e "$EPISODE/done"
 wait "$sim"
+if [[ ${PHP_BATCH:-0} == 1 ]]; then test -f "$EPISODE/sim_returned"; fi
 touch "$EPISODE/sim_closed"
 wait "$pol"
 if [[ ${PHP_BATCH:-0} == 1 ]]; then

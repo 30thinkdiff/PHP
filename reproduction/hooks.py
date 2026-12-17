@@ -94,6 +94,10 @@ def instrument_sim():
             sim.simulate_at_each_physics_step = tracked
             (out/"ready").touch()
             original(self)
+            if checked:
+                # Keep the bridge alive until after the official context manager
+                # closes the simulation and releases its depth shared memory.
+                _transport.append(self)
     DirectSimulation.run = run
 
 def instrument_policy():
@@ -206,6 +210,18 @@ is_sim = sys.argv[0].endswith("run_sim.py")
 if is_sim: instrument_sim()
 else: instrument_policy()
 runpy.run_path(sys.argv[0],run_name="__main__")
+
+if checked and is_sim:
+    # The isolated simulator also owns native Cyclone DDS objects. Only after
+    # successful return through the official context manager and depth shutdown
+    # skip interpreter finalizers (EntityDelegate::prevent_callbacks abort).
+    if (len(_transport) != 1 or not (out/"done").exists() or
+            not (out/"sim.jsonl").stat().st_size or Path("/dev/shm/depth_img_shm").exists()):
+        raise RuntimeError("incomplete batch simulator shutdown")
+    print("simulator returned and depth SHM released",flush=True)
+    sys.stderr.flush()
+    (out/"sim_returned").touch()
+    os._exit(0)
 
 if checked and not is_sim:
     # Only the disposable Sim2Sim policy subprocess. Exceptions and SystemExit
