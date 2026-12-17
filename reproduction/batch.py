@@ -93,6 +93,7 @@ def evaluate_case(folder,case,index):
     import imageio_ffmpeg
     count,seconds=imageio_ffmpeg.count_frames_and_secs(str(folder/'physics.mp4'))
     require(abs(seconds-case['duration']-2)<.4,'video duration')
+    require((folder/'policy_closed').exists(),'incomplete policy cleanup')
     health=evaluate(folder,case)
     obs=result['obstacles']
     is_plane=case['terrain']=='plane'
@@ -108,7 +109,7 @@ def evaluate_case(folder,case,index):
                 and result['last_xyz'][0]>2,'flat preflight did not stand, walk and stop')
     if index==1:
         require(obs[0]['status']=='pass' and result['last_xyz'][0]>5.5,'38 cm preflight needs review')
-    return dict(run=folder.name,name=case['name'],seed=case['seed'],duration=case['duration'],
+    return dict(run=folder.name,sha=result['sha'],name=case['name'],seed=case['seed'],duration=case['duration'],
         outcome=outcome,boxes=len(obs),passed=sum(o['status']=='pass' for o in obs),
         first_pass_s=obs[0]['pass_s'] if obs else None,stop_s=result.get('stop_delay'),
         last_speed=result['last_speed'],tilt_flag_s=result['fall_s'],min_z=result['min_z'],

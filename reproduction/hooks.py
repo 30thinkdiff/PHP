@@ -164,6 +164,13 @@ def instrument_policy():
             finally:
                 np.savez(out/"onnx_inputs.npz",obs=self.obs_trace,depth=self.image_trace)
                 self._depth_sensor.stop()
+                if checked:
+                    # Drop the pybind11 Unitree handle while Python and DDS are still live.
+                    # Otherwise a reference cycle can defer it to interpreter finalization.
+                    import gc
+                    self.interface.unitree_interface = None
+                    gc.collect()
+                    (out/"policy_closed").touch()
     P.policy_action, P.run, P.rl_inference = controlled, logged, measured
 
 sys.argv.pop(0)
