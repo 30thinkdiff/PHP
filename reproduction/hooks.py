@@ -5,6 +5,7 @@ import numpy as np
 
 out = Path(os.environ["EPISODE"])
 checked = os.getenv("PHP_BATCH")=="1"
+_transport = []
 if checked:
     import baseline_health as health
 seed = int(os.environ["SEED"])
@@ -174,14 +175,26 @@ def instrument_policy():
                                 raise RuntimeError("simulator shutdown handshake timeout")
                             time.sleep(.05)
                         time.sleep(.25)
-                    print("closing policy transport",flush=True)
-                    import gc
-                    self.interface.unitree_interface = None
-                    gc.collect()
-                    (out/"policy_closed").touch()
+                    # This pybind object has no close API. Releasing the last
+                    # reference here intermittently segfaults, even after sim_closed.
+                    # Keep it alive through the official entry point's return.
+                    _transport.append(self.interface.unitree_interface)
     P.policy_action, P.run, P.rl_inference = controlled, logged, measured
 
 sys.argv.pop(0)
-if sys.argv[0].endswith("run_sim.py"): instrument_sim()
+is_sim = sys.argv[0].endswith("run_sim.py")
+if is_sim: instrument_sim()
 else: instrument_policy()
 runpy.run_path(sys.argv[0],run_name="__main__")
+
+if checked and not is_sim:
+    # Only the disposable Sim2Sim policy subprocess. Exceptions and SystemExit
+    # from run_path propagate. Never turn an incomplete session into success.
+    if len(_transport) != 1 or _transport[0] is None or not all(
+        (out / name).is_file() for name in ("done", "sim_closed", "onnx_inputs.npz")
+    ):
+        raise RuntimeError("incomplete batch policy shutdown")
+    print("policy returned; leaving native transport to process exit", flush=True)
+    sys.stderr.flush()
+    (out / "policy_returned").touch()
+    os._exit(0)  # Skip unsafe native finalizers. Parent must also wait for exit 0.

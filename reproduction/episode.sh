@@ -74,4 +74,8 @@ test -e "$EPISODE/done"
 wait "$sim"
 touch "$EPISODE/sim_closed"
 wait "$pol"
+if [[ ${PHP_BATCH:-0} == 1 ]]; then
+  test -f "$EPISODE/policy_returned"
+  touch "$EPISODE/policy_closed"
+fi
 date -Is >>"$EPISODE/meta"
