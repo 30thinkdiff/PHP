@@ -1,0 +1,79 @@
+{
+  "run": "20261217-164922-yaw10",
+  "sha": "2843fac457bd63fdfa1e327451a6af81be1ff94e",
+  "duration_s": 12.0225,
+  "steps": 601,
+  "policy_hz": 49.9703,
+  "sim_hz": 499.9943,
+  "wall_s": 30.32,
+  "infer_ms_p50_p95": [
+    4.1027,
+    4.5333
+  ],
+  "depth_range": [
+    -0.4945,
+    0.5
+  ],
+  "peak_gpu_MiB": 130.0,
+  "peak_gpu_pct": 1.0,
+  "peak_rss_MiB": 1329.0742,
+  "median_cpu_cores": 1.2739,
+  "last_xyz": [
+    15.0783,
+    2.6158,
+    0.828
+  ],
+  "min_z": 0.6054,
+  "last_speed": 2.0343,
+  "fall_s": null,
+  "segments": [
+    {
+      "command": 0,
+      "t": 0.0,
+      "xy": [
+        -0.0684,
+        -0.0119
+      ],
+      "delta": [
+        -0.0199,
+        0.0401
+      ],
+      "vxy0": [
+        -0.1352,
+        -0.0242
+      ],
+      "median_speed": 0.0802
+    },
+    {
+      "command": 1,
+      "t": 2.0071,
+      "xy": [
+        -0.0885,
+        0.0276
+      ],
+      "delta": [
+        15.1668,
+        2.5883
+      ],
+      "vxy0": [
+        -0.0165,
+        -0.0655
+      ],
+      "median_speed": 1.791
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 5.0,
+      "h": 0.38,
+      "status": "pass",
+      "contact": [
+        "robot_right_ankle_roll_link"
+      ],
+      "pass_s": 7.9124,
+      "y_at_x": 0.3892,
+      "z_max": 1.5827
+    }
+  ],
+  "changed_frames": 120
+}
