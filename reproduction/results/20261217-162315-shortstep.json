@@ -1,0 +1,84 @@
+{
+  "run": "20261217-162315-shortstep",
+  "sha": "52bb8f648883b808a41efa2c123a6f12e955dc7a",
+  "duration_s": 10.0113,
+  "steps": 501,
+  "policy_hz": 49.9948,
+  "sim_hz": 500.0012,
+  "wall_s": 28.4869,
+  "infer_ms_p50_p95": [
+    3.7765,
+    4.2351
+  ],
+  "depth_range": [
+    -0.2212,
+    0.5
+  ],
+  "peak_gpu_MiB": 210.0,
+  "peak_gpu_pct": 1.0,
+  "peak_rss_MiB": 1337.6484,
+  "median_cpu_cores": 1.2897,
+  "last_xyz": [
+    4.8077,
+    0.0854,
+    0.809
+  ],
+  "min_z": 0.7492,
+  "last_speed": 0.3526,
+  "fall_s": null,
+  "segments": [
+    {
+      "command": 0,
+      "t": 0.0,
+      "xy": [
+        -0.067,
+        0.0005
+      ],
+      "delta": [
+        -0.0171,
+        0.0415
+      ],
+      "vxy0": [
+        -0.1321,
+        0.001
+      ],
+      "median_speed": 0.0738
+    },
+    {
+      "command": 1,
+      "t": 2.0011,
+      "xy": [
+        -0.0845,
+        0.0413
+      ],
+      "delta": [
+        0.2787,
+        -0.077
+      ],
+      "vxy0": [
+        -0.0421,
+        -0.0608
+      ],
+      "median_speed": 0.2887
+    },
+    {
+      "command": 0,
+      "t": 3.001,
+      "xy": [
+        0.201,
+        -0.0373
+      ],
+      "delta": [
+        4.6068,
+        0.1227
+      ],
+      "vxy0": [
+        0.6622,
+        -0.1656
+      ],
+      "median_speed": 0.701
+    }
+  ],
+  "obstacles": [],
+  "changed_frames": 100
+}

@@ -1,0 +1,176 @@
+{
+  "run": "20261217-162757-fastcourse",
+  "sha": "41847ec55404d62274abd32500fe67a368a809e5",
+  "duration_s": 18.0078,
+  "steps": 901,
+  "policy_hz": 49.9998,
+  "sim_hz": 500.0088,
+  "wall_s": 35.9431,
+  "infer_ms_p50_p95": [
+    3.7245,
+    4.1988
+  ],
+  "depth_range": [
+    -0.5272,
+    0.5
+  ],
+  "peak_gpu_MiB": 130.0,
+  "peak_gpu_pct": 5.0,
+  "peak_rss_MiB": 1332.0234,
+  "median_cpu_cores": 1.2988,
+  "last_xyz": [
+    34.9753,
+    6.4934,
+    0.8405
+  ],
+  "min_z": 0.7263,
+  "last_speed": 2.6224,
+  "fall_s": null,
+  "segments": [
+    {
+      "command": 0,
+      "t": 0.0,
+      "xy": [
+        -0.0724,
+        0.0002
+      ],
+      "delta": [
+        -0.0131,
+        0.0333
+      ],
+      "vxy0": [
+        -0.1393,
+        0.0002
+      ],
+      "median_speed": 0.0826
+    },
+    {
+      "command": 6,
+      "t": 2.0193,
+      "xy": [
+        -0.0858,
+        0.033
+      ],
+      "delta": [
+        35.0611,
+        6.4604
+      ],
+      "vxy0": [
+        -0.0212,
+        -0.0478
+      ],
+      "median_speed": 2.4229
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 5.0,
+      "h": 0.38,
+      "status": "off_line",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": 1.2004,
+      "z_max": 0.8983
+    },
+    {
+      "x": 10.0,
+      "h": 0.38,
+      "status": "off_line",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": 1.9194,
+      "z_max": 0.888
+    },
+    {
+      "x": 15.0,
+      "h": 0.76,
+      "status": "off_line",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": 2.5408,
+      "z_max": 0.9162
+    },
+    {
+      "x": 20.0,
+      "h": 0.76,
+      "status": "off_line",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": 3.2416,
+      "z_max": 0.9641
+    },
+    {
+      "x": 25.0,
+      "h": 0.38,
+      "status": "off_line",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": 4.2194,
+      "z_max": 0.922
+    },
+    {
+      "x": 30.0,
+      "h": 0.38,
+      "status": "off_line",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": 5.3386,
+      "z_max": 0.8877
+    },
+    {
+      "x": 35.0,
+      "h": 0.76,
+      "status": "unreached",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": null,
+      "z_max": 0.8762
+    },
+    {
+      "x": 40.0,
+      "h": 0.76,
+      "status": "unreached",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": null,
+      "z_max": null
+    },
+    {
+      "x": 45.0,
+      "h": 0.38,
+      "status": "unreached",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": null,
+      "z_max": null
+    },
+    {
+      "x": 50.0,
+      "h": 0.38,
+      "status": "unreached",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": null,
+      "z_max": null
+    },
+    {
+      "x": 55.0,
+      "h": 0.76,
+      "status": "unreached",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": null,
+      "z_max": null
+    },
+    {
+      "x": 60.0,
+      "h": 0.76,
+      "status": "unreached",
+      "contact": [],
+      "pass_s": null,
+      "y_at_x": null,
+      "z_max": null
+    }
+  ],
+  "changed_frames": 180
+}
