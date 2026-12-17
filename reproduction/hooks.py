@@ -165,8 +165,16 @@ def instrument_policy():
                 np.savez(out/"onnx_inputs.npz",obs=self.obs_trace,depth=self.image_trace)
                 self._depth_sensor.stop()
                 if checked:
-                    # Drop the pybind11 Unitree handle while Python and DDS are still live.
-                    # Otherwise a reference cycle can defer it to interpreter finalization.
+                    # Wait for the simulation wrapper and its DDS publisher to finish.
+                    # Do not dismantle a subscriber while messages are still arriving.
+                    if (out/"done").exists():
+                        deadline = clock()+15
+                        while not (out/"sim_closed").exists():
+                            if clock()>deadline:
+                                raise RuntimeError("simulator shutdown handshake timeout")
+                            time.sleep(.05)
+                        time.sleep(.25)
+                    print("closing policy transport",flush=True)
                     import gc
                     self.interface.unitree_interface = None
                     gc.collect()

@@ -93,7 +93,7 @@ def evaluate_case(folder,case,index):
     import imageio_ffmpeg
     count,seconds=imageio_ffmpeg.count_frames_and_secs(str(folder/'physics.mp4'))
     require(abs(seconds-case['duration']-2)<.4,'video duration')
-    require((folder/'policy_closed').exists(),'incomplete policy cleanup')
+    require(all((folder/f).exists() for f in ('policy_closed','sim_closed')),'incomplete cleanup')
     health=evaluate(folder,case)
     obs=result['obstacles']
     is_plane=case['terrain']=='plane'

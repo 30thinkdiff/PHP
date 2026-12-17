@@ -3,6 +3,8 @@ set -eo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$PHP"
 php_egl
+export PYTHONFAULTHANDLER=1
+ulimit -c 0
 exec 9>"$W/cache/sim.lock"
 flock -n 9 || exit 2
 export SEED=${SEED:-42} DURATION=${DURATION:-11} TERRAIN=${TERRAIN:-plane}
@@ -69,6 +71,7 @@ timeout -k 4 "$limit" bash run_php_inference.sh >"$EPISODE/policy.log" 2>&1 &
 pol=$!
 while kill -0 "$pol" 2>/dev/null && kill -0 "$sim" 2>/dev/null; do sleep .25; done
 test -e "$EPISODE/done"
-wait "$pol"
 wait "$sim"
+touch "$EPISODE/sim_closed"
+wait "$pol"
 date -Is >>"$EPISODE/meta"
