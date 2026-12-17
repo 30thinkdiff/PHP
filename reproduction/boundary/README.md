@@ -1,5 +1,7 @@
 # 冻结 PHP 学生策略的通行能力实验
 
+[阅读完整结果与科研建议](final/REPORT.md) · [逐轮证据](final/all148.csv) · [播放、核验和复跑](REPRODUCE.md)
+
 ## P0 证据与口径
 
 基于结果分支 fae1a84，沿用 student-assets-v1、原始 ONNX、Holosoma 4a0bf04、MuJoCo Classic、双进程 DDS、深度共享内存和修正吊架。仅研究仿真。旧批次逐轮哈希、模型版本和 48 条记录已重新核对。[只读重评分](audit48.json)用于诊断，不替代原标签。原第 23 轮检测到持续低位倒地。第 7、8 轮第三个障碍出现大倾角，后续障碍仍独立评分。未复测横向纠偏。

@@ -1,0 +1,5 @@
+contrast,n,control,intervention,gain,loss,both_pass,both_not_done,difference,p_exact
+P3_AA,6,L,HLP,0,0,6,0,0.0,1.0
+P3_BB,6,H,LHP,0,1,5,0,-0.166667,1.0
+timing_LHD,8,LHD,LHP,7,0,1,0,0.875,0.015625
+timing_L,8,L,LHP,7,0,1,0,0.875,0.015625
