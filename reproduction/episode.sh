@@ -31,6 +31,7 @@ fi
   git status --short
   sha256sum "$BACKBONE" "$STUDENT"
   echo student-assets-v1
+  echo "PHP_BATCH=${PHP_BATCH:-0}"
   printf 'PHP_GANTRY=%q POSE=%q SEED=%q DURATION=%q TERRAIN=%q COMMANDS=%q LOWER=%q bash reproduction/episode.sh\n' "${PHP_GANTRY:-clear}" "${POSE:-}" "$SEED" "$DURATION" "$TERRAIN" "$COMMANDS" "${LOWER:-1.1}"
   nvidia-smi --query-gpu=name,driver_version --format=csv
 } >"$EPISODE/meta"
@@ -53,6 +54,7 @@ cleanup() {
   wait || true
 }
 trap cleanup EXIT
+trap "exit 130" INT TERM HUP
 "$W/envs/hsmujoco/bin/python" reproduction/monitor.py >"$EPISODE/resources" &
 monitor=$!
 timeout -k 4 "$limit" bash run_php_sim.sh "${args[@]}" --training.headless True --training.seed "$SEED" >"$EPISODE/sim.log" 2>&1 &

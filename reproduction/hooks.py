@@ -4,6 +4,9 @@ from pathlib import Path
 import numpy as np
 
 out = Path(os.environ["EPISODE"])
+checked = os.getenv("PHP_BATCH")=="1"
+if checked:
+    import baseline_health as health
 seed = int(os.environ["SEED"])
 random.seed(seed)
 np.random.seed(seed)
@@ -37,6 +40,8 @@ def instrument_sim():
             sim.render = lambda: None  # viewer-only no-op that logs at 60 Hz
         gantry = sim.virtual_gantry
         body = int(sim.body_ids[gantry.body_link_id])
+        if checked:
+            health.check_model(model,body,out)
         keys = CommandRegistry(sim)
         assert gantry.enabled and abs(model.opt.timestep-.002)<1e-8
         mj.mj_saveModel(model,str(out/"scene.mjb"))
@@ -49,6 +54,8 @@ def instrument_sim():
                 nonlocal lower,num
                 step()
                 num += 1
+                if checked and not gantry.enabled and data.xfrc_applied[body].any():
+                    raise RuntimeError("post-release torso wrench")
                 if num % 5: return
                 now = clock()
                 if gantry.enabled:
@@ -58,7 +65,11 @@ def instrument_sim():
                         if gantry.length >= float(os.getenv("LOWER","1.1"))-1e-6:
                             if not data.ncon:
                                 raise RuntimeError("no contact before release")
+                            if checked:
+                                health.check_feet(model,data)
                             keys.execute_command(ord("9"))
+                            if checked and (gantry.enabled or data.xfrc_applied[body].any()):
+                                raise RuntimeError("gantry release failed")
                             (out/"released").write_text(str(clock()))
                         else:
                             keys.execute_command(ord("8"))
@@ -142,6 +153,8 @@ def instrument_policy():
                 (out/"done").touch()
                 raise KeyboardInterrupt
     def logged(self):
+        if checked:
+            health.check_policy(self)
         self.obs_trace, self.image_trace = [], []
         self.start_at = None
         self._ticks = 0
