@@ -1,0 +1,50 @@
+{
+  "run": "20261217-163750-standcheck",
+  "sha": "90a4fe03b8d188e5ec2b246cff33f0149469dca3",
+  "duration_s": 10.0193,
+  "steps": 501,
+  "policy_hz": 49.9399,
+  "sim_hz": 500.0019,
+  "wall_s": 28.6548,
+  "infer_ms_p50_p95": [
+    4.0363,
+    4.5889
+  ],
+  "depth_range": [
+    -0.1572,
+    0.5
+  ],
+  "peak_gpu_MiB": 132.0,
+  "peak_gpu_pct": 1.0,
+  "peak_rss_MiB": 1338.0234,
+  "median_cpu_cores": 1.2217,
+  "last_xyz": [
+    -0.0841,
+    0.0492,
+    0.7871
+  ],
+  "min_z": 0.7858,
+  "last_speed": 0.0023,
+  "fall_s": null,
+  "segments": [
+    {
+      "command": 0,
+      "t": 0.0,
+      "xy": [
+        -0.071,
+        0.0003
+      ],
+      "delta": [
+        -0.0131,
+        0.0489
+      ],
+      "vxy0": [
+        -0.1331,
+        0.0003
+      ],
+      "median_speed": 0.0081
+    }
+  ],
+  "obstacles": [],
+  "changed_frames": 100
+}
