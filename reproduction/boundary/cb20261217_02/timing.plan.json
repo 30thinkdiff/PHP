@@ -1,0 +1,530 @@
+[
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 201,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 201,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 201,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 202,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 202,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 202,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 203,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 203,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 203,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 204,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 204,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 204,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 205,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 205,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 205,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 206,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 206,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 206,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 207,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 207,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 207,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHP",
+    "seed": 208,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "LHD",
+    "seed": 208,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  },
+  {
+    "phase": "timing",
+    "seq": "BB",
+    "mode": "L",
+    "seed": 208,
+    "gap": 3.0,
+    "dist": 3.0,
+    "offset": 0.0,
+    "duration": 30,
+    "commands": [
+      [
+        0,
+        0,
+        "stand"
+      ],
+      [
+        2,
+        0,
+        "forward"
+      ]
+    ]
+  }
+]

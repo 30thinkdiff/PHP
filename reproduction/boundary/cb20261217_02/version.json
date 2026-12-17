@@ -1,0 +1,20 @@
+{
+  "sha": "ac94093773440cd2a816d6699f304fc02d427e6d",
+  "source": "efb6a1775b04179af0eee50ad6a514a5db12ebad72a51a4992c044a5c4b85cb5",
+  "assets": {
+    "/root/autodl-tmp/php/student/depth_backbone.onnx": "5b22466a218944e3b0ab0f4f82a910e3eec35375ee03e7fb94eb65fa88431b56",
+    "/root/autodl-tmp/php/student/student.onnx": "e426c4206181d511b838c76efc48e43636299b76cb5a15183977011589931628"
+  },
+  "start": 1797523075.3283095,
+  "deadline": 1797532860.0,
+  "submodule": "4a0bf04cde5930af5ed59da797568d32be972525",
+  "device": "name, driver_version\nNVIDIA GeForce RTX 3090, 580.105.08\n",
+  "previous": "096ec6b9b890eff2a6e4a2ca2d171e289cfc9973",
+  "completed_before_fix": 43,
+  "original_rows_sha256": "e93027654ca3f34332152090a9de01f910448e1d7b4cab76045d1dbe187932fe",
+  "excluded_attempt": "20261218-003149-cb20261217_01_044_E2_AB_L",
+  "reason": "SIGABRT CycloneDDS prevent_callbacks after simulation shutdown, seed 122 repeated",
+  "started_at": "2026-12-18 01:52:07",
+  "driver_sha256": "1220b5d7d9876ff2e375aba040acf70576b83b30ba658dd7c2e2376b22ef3887",
+  "driver_commit": "9ac83aedcae5c64795c547942ea4ece13cf269fe"
+}
