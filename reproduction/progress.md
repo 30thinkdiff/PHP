@@ -11,3 +11,9 @@
 - student.onnx e426c4206181d511b838c76efc48e43636299b76cb5a15183977011589931628
 
 - 15:45 Holosoma 补齐历史，git fsck --connectivity-only 通过，129 个可达提交。官方双环境用数据盘 Conda 前缀，Python 3.10.8，按项目 pyproject 安装 Unitree extras。未安装训练栈、Booster 或 Warp 仿真后端。复用镜像 Miniconda，设置进程级 HOME 和 CONDA_ENVS_PATH 让原始激活脚本找到环境。网络慢时改用华为 PyPI 镜像。无头 EGL 单球深度测试通过（独立探针环境，60×106）。
+
+## P1 模型接口
+- 15:47 source reproduction/env.sh 后执行 "$W/envs/hsinference/bin/python" reproduction/probe.py。首次测量见 interface.json，包括按顺序列出的 29 个关节、默认角、实际配置 Kp/Kd、缩放、全部输出形状与两路首输出。固定输入预热 10 次后各 100 次，ORT 1.23.2 CPUExecutionProvider，视觉 p50/p95 0.360/0.466 ms，学生 0.194/0.233 ms，进程峰值 RSS 97356 KiB。固定输入不作策略表现证据。
+- 官方 run_php_sim.sh 选 G1 半球手、Classic 500 Hz、机身 D435i。depth_shm_plugin.py 以 10 Hz 异步渲染 60×106，替换无效值，裁去顶部 2 行及左右各 4 列，限制 0.3–3 m，双三次抗锯齿缩放 58×87。再限制上界，低于 0.15 m 视为空洞设为 3 m，(d-0.3)/2.7-0.5，约 ±0.5，下侧允许插值过冲。深度共享内存 depth_img_shm 为 float32 [1,1,58,87]。
+- run_php_inference.sh 使用 lo 上的 Unitree 接口，50 Hz。depth_distillation.py 取最新帧 depth_image [1,58,87]，即使 depth_obs 队列容量为 3，导出模型仅吃一帧。编码得 32 维向量。actor_obs 历史长度 1，按顺序拼接上次裁剪动作 29（起始零）、基座角速度 3、相对默认关节角 29、关节速度 29、躯干坐标系重力 3。再拼 15 维独热指令和视觉向量得到 obs [1,140]，另传全零 time_step [1,1]。仅 actions 驱动机器人，其他六项输出不参与控制。
+- 站立 0，低速的前、左45、左90、右45、右90 对应 1–5，高速对应 6–10，后退均为 11。12–14 未用。切换模式后重新发方向。模型与机器人关节名顺序一致，动作裁剪到 ±100，保留模型序作为下一次反馈，按机器人序乘逐关节缩放（本次均 1）再加默认角和偏移。配置 PD 增益优先于 ONNX 元数据。初始化 stiff hold 另用启动姿态与增益。
