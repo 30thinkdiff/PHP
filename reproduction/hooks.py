@@ -38,7 +38,7 @@ def instrument_sim():
                     if lower is None and (out/"lower").exists():
                         lower = data.time
                     if lower is not None and data.time >= lower:
-                        if gantry.length >= float(os.getenv("LOWER","0.8"))-1e-6:
+                        if gantry.length >= float(os.getenv("LOWER","1.1"))-1e-6:
                             if not data.ncon:
                                 raise RuntimeError("no contact before release")
                             keys.execute_command(ord("9"))
@@ -56,6 +56,13 @@ def instrument_sim():
     DirectSimulation.run = run
 
 def instrument_policy():
+    import onnxruntime as ort
+    session = ort.InferenceSession
+    def cpu_session(path, **kw):
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = options.inter_op_num_threads = 1
+        return session(path, sess_options=options, **kw)
+    ort.InferenceSession = cpu_session
     from holosoma_inference.policies.depth_distillation import DepthDistillationPolicy as P, StateCommand
     class Program:
         def poll_velocity(self): return None
