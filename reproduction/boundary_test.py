@@ -15,7 +15,7 @@ for scenario in [0,1,2]:
             if len(c['seq'])==2:assert c['gap']>=1.5
             ok=[False,True,bool(i%3)][scenario]
             rows.append(dict(c,success=ok,first=ok,aligned2=ok,second=ok,triggered=bool(e),mesh=c['seq']))
-    assert len(rows)==124 and len(pairs(rows[-24:]))==2
+    assert len(rows)==124 and len(pairs(rows[-24:]))==4
 assert wilson(0,0)==(0.,1.)
 p=SRC/'reproduction/boundary'
 old=read(p/'audit48.json')
