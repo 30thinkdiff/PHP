@@ -19,6 +19,11 @@ case $TERRAIN in
   /*) args+=(--terrain.terrain-term.obj-file-path "$TERRAIN"); sha256sum "$TERRAIN" >"$EPISODE/mesh.sha256";;
   *) exit 2;;
 esac
+if [[ -n ${POSE:-} ]]; then
+  read -r x y z qx qy qz qw <<<"$POSE"
+  args+=(--robot.init-state.pos "$x" "$y" "$z" --robot.init-state.rot "$qx" "$qy" "$qz" "$qw")
+  echo "$POSE" >"$EPISODE/pose"
+fi
 {
   date -Is
   git rev-parse HEAD
@@ -26,7 +31,7 @@ esac
   git status --short
   sha256sum "$BACKBONE" "$STUDENT"
   echo student-assets-v1
-  printf 'SEED=%q DURATION=%q TERRAIN=%q COMMANDS=%q LOWER=%q bash reproduction/episode.sh\n' "$SEED" "$DURATION" "$TERRAIN" "$COMMANDS" "${LOWER:-1.1}"
+  printf 'POSE=%q SEED=%q DURATION=%q TERRAIN=%q COMMANDS=%q LOWER=%q bash reproduction/episode.sh\n' "${POSE:-}" "$SEED" "$DURATION" "$TERRAIN" "$COMMANDS" "${LOWER:-1.1}"
   nvidia-smi --query-gpu=name,driver_version --format=csv
 } >"$EPISODE/meta"
 for env in hsmujoco hsinference; do

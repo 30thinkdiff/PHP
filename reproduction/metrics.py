@@ -32,7 +32,9 @@ def summarize(d):
     grounded=np.array([any((i in floor_ids and j in feet) or (j in floor_ids and i in feet)
                            for i,j,_ in x[-1]) for x in s])
     obstacles=[]
-    for g in range(m.ngeom):
+    # World-X box score is undefined for the bundled Y-oriented slope.
+    slope="terrain_slope.obj" in (d/"meta").read_text()
+    for g in range(0 if slope else m.ngeom):
         if m.geom_bodyid[g]!=0 or m.geom_type[g]!=mj.mjtGeom.mjGEOM_MESH: continue
         mesh=m.mesh(m.geom_dataid[g])
         rot=np.empty(9)
