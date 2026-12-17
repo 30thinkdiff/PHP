@@ -5,6 +5,7 @@ from datetime import datetime
 ROOT=Path(__file__).resolve().parents[1]
 BRANCH="research/capability-boundary"
 BASE="096ec6b9b890eff2a6e4a2ca2d171e289cfc9973"
+FIX="ac94093773440cd2a816d6699f304fc02d427e6d"
 phases=dict(P1=24,E1=40,E2=52,E4=84,FINE=92,E3=100,P3=124)
 names=['report.md','runs.csv','runtime.json','performance.png','trajectory.png']
 def check(condition,text):
@@ -38,12 +39,16 @@ def sync(args):
         with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as tar:
             check(sorted(tar.getnames())==sorted(names) and all(m.isfile() and m.size<3000000 for m in tar),'unsafe archive')
             files={name:tar.extractfile(name).read() for name in names}
-        check(json.loads(files['runtime.json'])['sha']==BASE,'SHA mismatch')
+        runtime=json.loads(files['runtime.json'])
+        split=43 if args.id=='cb20261217_01' and expected>43 else expected
+        check(runtime['sha']==(FIX if split<expected else BASE),'SHA mismatch')
+        if split<expected:
+            check(runtime['previous']==BASE and runtime['completed_before_fix']==43,'unverified migration')
         check(all(files[name].startswith(b'\x89PNG') for name in names if name.endswith('.png')),'figure')
         rows=list(csv.DictReader(io.StringIO(files['runs.csv'].decode())))
         check(len(rows)==len({r['run'] for r in rows})==expected,'missing or duplicate experiment')
-        check(rows[-1]['phase']==phase and all(r['sha']==BASE and float(r['max_residual_N'])==0 and
-            485<float(r['sim_hz'])<515 and 48<float(r['policy_hz'])<52 and args.id in r['run'] for r in rows),'bad receipts')
+        check(rows[-1]['phase']==phase and all(r['sha']==(BASE if i<split else FIX) and float(r['max_residual_N'])==0 and
+            485<float(r['sim_hz'])<515 and 48<float(r['policy_hz'])<52 and args.id in r['run'] for i,r in enumerate(rows)),'bad receipts')
         check(not git('status','--porcelain'),'checkout changed, stop publishing')
         folder.mkdir(exist_ok=True,parents=True)
         for name,content in files.items():

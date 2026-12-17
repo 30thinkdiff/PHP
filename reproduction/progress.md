@@ -105,3 +105,9 @@
 ## 2026-12-17 能力边界实验
 
 从 fae1a84 分出 research/capability-boundary，旧批次保持原样。[P0 记录、矩阵与验收规则](boundary/README.md)。正式运行版本 096ec6b。执行命令为 `bash reproduction/boundary.sh start cb20261217_01 "$(date -d '2026-12-18 02:41:00 +0800' +%s)"`。23:57:55 启动，预算从 23:41 起算。AutoDL 的 boundary/cb20261217_01 记录心跳、每轮日志、阶段计划与报告。中间结果查看 `bash reproduction/boundary.sh watch`。仅在本机结果分支用 `python3 reproduction/boundary_sync.py USER@HOST PORT cb20261217_01 --watch` 按阶段校验并推送轻量快照。关闭本机不会结束远端实验，重新运行同步脚本可补传。原始数据与视频不上传。
+
+## 2026-12-18 第 44 轮异常
+
+00:32:38 首次第 44 轮（AB，LOW，seed 122，20261218-003149-cb20261217_01_044_E2_AB_L）仿真端在 18449 步结束并释放 depth_img_shm 后，Cyclone DDS EntityDelegate::prevent_callbacks 第 255 行断言失败，退出 134。确切竞争原因未确定。该轮按基础设施异常保留，不进入正式 124 轮。事后离线核验 50 个 ONNX 采样点最大绝对差 0，局部判据两障通过且到达目标，仍不将它计为有效轮次。
+
+00:40:41 首次恢复，保存 incident_044 下的错误、原计划、原 43 行及哈希，重跑相同指令和种子。1～43 轮为 096ec6b，之后为 ac94093。仅在批处理仿真子进程内保留桥接对象至官方上下文退出，确认 done、状态日志和深度共享内存释放后写 sim_returned，交由操作系统回收原生资源，跳过解释器退出回调。父进程仍须确认标记与零退出码。控制、评分、计划及总截止时间不变。P3 配对统一使用修复后版本。
