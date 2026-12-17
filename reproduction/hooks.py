@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 
 out = Path(os.environ["EPISODE"])
+switch = json.loads(os.getenv("PHP_SWITCH","{}"))
 checked = os.getenv("PHP_BATCH")=="1"
 _transport = []
 if checked:
@@ -50,9 +51,12 @@ def instrument_sim():
         step = sim.simulate_at_each_physics_step
         lower = None
         num = 0
+        triggered = False
+        feet={i for i in range(model.ngeom) if 'ankle_roll' in model.body(model.geom_bodyid[i]).name}
+        floor={i for i in range(model.ngeom) if model.geom(i).name=='floor'}
         with (out/"sim.jsonl").open("w",buffering=1) as f:
             def tracked():
-                nonlocal lower,num
+                nonlocal lower,num,triggered
                 step()
                 num += 1
                 if checked and not gantry.enabled and data.xfrc_applied[body].any():
@@ -76,6 +80,14 @@ def instrument_sim():
                             keys.execute_command(ord("8"))
                             lower = data.time + .15
                 contacts = [[int(c.geom1),int(c.geom2),float(c.dist)] for c in data.contact]
+                if switch and not triggered and data.qpos[0]>=switch["x"]:
+                    landed = any((a in feet and b in floor or b in feet and a in floor)
+                                 and dist<=1e-5 for a,b,dist in contacts)
+                    if switch["kind"] in ("P","N") or landed:
+                        tmp=out/"trigger.tmp"
+                        tmp.write_text(json.dumps([now,float(data.qpos[0]),landed]))
+                        tmp.replace(out/"trigger.json")
+                        triggered=True
                 f.write(json.dumps([now,data.time,gantry.enabled,data.qpos.tolist(),data.qvel.tolist(),
                                     data.ctrl.tolist(),contacts,data.xfrc_applied[body].tolist()],separators=(",",":"))+"\n")
                 if (out/"done").exists(): raise KeyboardInterrupt
@@ -137,6 +149,13 @@ def instrument_policy():
             self.start_at = clock()
         t = clock()
         sec = None if self.start_at is None else t-self.start_at
+        if switch and sec is not None and not self.did_switch and (out/"trigger.json").exists():
+            trigger=json.loads((out/"trigger.json").read_text())
+            if t>=trigger[0]+switch["delay"] and sec<duration-.15:
+                schedule.append([sec,switch["mode"],"forward"])
+                self.did_switch=True
+                (out/"switched.json").write_text(json.dumps(dict(sec=sec,mode=switch["mode"],
+                    latency=t-trigger[0],trigger=trigger)))
         while sec is not None and schedule and sec>=schedule[0][0]:
             _,mode,direction = schedule.pop(0)
             if mode != self.speed_mode: self._dispatch_command(StateCommand.STAND_TOGGLE)
@@ -157,6 +176,7 @@ def instrument_policy():
         if checked:
             health.check_policy(self)
         self.obs_trace, self.image_trace = [], []
+        self.did_switch = False
         self.start_at = None
         self._ticks = 0
         with (out/"policy.jsonl").open("w",buffering=1) as self.log:
