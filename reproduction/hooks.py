@@ -15,10 +15,24 @@ def instrument_sim():
     from holosoma.utils.sim_utils import DirectSimulation
     from holosoma.simulator.mujoco.command_registry import CommandRegistry
 
+    import threading
+    from holosoma.simulator.plugins.depth_shm_plugin import DepthShmPlugin
+    render = DepthShmPlugin._render_loop
+    def close_in_owner(self):
+        try:
+            render(self)
+        finally:
+            renderers = self.simulator.backend._mj_renderers
+            for key in list(renderers):
+                if key[0] == threading.get_ident():
+                    renderers.pop(key).close()
+    DepthShmPlugin._render_loop = close_in_owner
     original = DirectSimulation.run
     def run(self):
         sim = self.simulator
         model, data = sim.root_model, sim.root_data
+        if sim.headless and sim.viewer is None:
+            sim.render = lambda: None  # viewer-only no-op that logs at 60 Hz
         gantry = sim.virtual_gantry
         keys = CommandRegistry(sim)
         assert gantry.enabled and abs(model.opt.timestep-.002)<1e-8
@@ -64,6 +78,27 @@ def instrument_policy():
         return session(path, sess_options=options, **kw)
     ort.InferenceSession = cpu_session
     from holosoma_inference.policies.depth_distillation import DepthDistillationPolicy as P, StateCommand
+    # Python 3.10 independently tracks attached blocks. Only the simulator owns this one.
+    from multiprocessing import resource_tracker
+    from holosoma_inference.sensors.depth_shm import DepthShmSensor
+    attach = DepthShmSensor._open_block
+    def consumer(self):
+        block = attach(self)
+        if block is not None:
+            resource_tracker.unregister(block._name,"shared_memory")
+        return block
+    DepthShmSensor._open_block = consumer
+    build_obs = P.prepare_obs_for_rl
+    def checked_obs(self, state):
+        feed = build_obs(self,state)
+        obs = feed["obs"][0]
+        assert np.isfinite(obs).all() and obs[93:108].sum()==1
+        assert obs[93+self.active_velocity_command_idx]==1
+        assert np.allclose(obs[:29],self.last_policy_action[0])
+        self.obs_trace.append(obs.copy())
+        self.image_trace.append(self.depth_frame_buffer[-1].copy())
+        return feed
+    P.prepare_obs_for_rl = checked_obs
     class Program:
         def poll_velocity(self): return None
         def poll_commands(self): return []
@@ -104,10 +139,15 @@ def instrument_policy():
                 (out/"done").touch()
                 raise KeyboardInterrupt
     def logged(self):
+        self.obs_trace, self.image_trace = [], []
         self.start_at = None
         self._ticks = 0
         with (out/"policy.jsonl").open("w",buffering=1) as self.log:
-            run(self)
+            try:
+                run(self)
+            finally:
+                np.savez(out/"onnx_inputs.npz",obs=self.obs_trace,depth=self.image_trace)
+                self._depth_sensor.stop()
     P.policy_action, P.run, P.rl_inference = controlled, logged, measured
 
 sys.argv.pop(0)
