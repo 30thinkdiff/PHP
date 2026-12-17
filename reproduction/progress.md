@@ -10,3 +10,4 @@
 - depth_backbone.onnx 5b22466a218944e3b0ab0f4f82a910e3eec35375ee03e7fb94eb65fa88431b56
 - student.onnx e426c4206181d511b838c76efc48e43636299b76cb5a15183977011589931628
 
+- 15:45 Holosoma 补齐历史，git fsck --connectivity-only 通过，129 个可达提交。官方双环境用数据盘 Conda 前缀，Python 3.10.8，按项目 pyproject 安装 Unitree extras。未安装训练栈、Booster 或 Warp 仿真后端。复用镜像 Miniconda，设置进程级 HOME 和 CONDA_ENVS_PATH 让原始激活脚本找到环境。网络慢时改用华为 PyPI 镜像。无头 EGL 单球深度测试通过（独立探针环境，60×106）。
