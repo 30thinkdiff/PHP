@@ -21,3 +21,9 @@
 ## P0 / GUI 验收通过
 - 15:51 安装结束，16:10 恢复会话后复查 logs/deps。uv pip check 两侧分别 221、76 项兼容。仿真 MuJoCo 3.17.0、Torch 2.6.0+cpu，推理 pin 4.1.0、far-unitree-sdk 0.1.6。版本约束取自实机 freeze，未在第二台机器重装。
 - 16:25 VirtualGL 单测通过仍不足以证明 GLFW 可用。初次 GUI 失败原因是直接启动 Xvnc 时缺少 -dridir。试过 3.2.1 和 libxfont2，最终保留 AutoDL 推荐 2.2.5，显式传 Mesa DRI 路径。DISPLAY=:4，127.0.0.1:5904，SSH 15904 实测 RFB 003.008。VirtualGL EGL 显示 RTX 3090，官方窗口 853×533，10 Hz 深度线程和物理循环正常。证据 logs/vnc4、windows、gui4。未安装桌面，未改驱动。
+
+## P2 平地闭环通过，有停车延迟
+- 原命令追加平地 preset 导致 Tyro 重复子命令错误，见 logs/firstsim。run_php_sim.sh 仅将硬编码 terrain 改为 PHP_TERRAIN 环境变量，未设置时仍走官方默认。
+- runs/20261217-161156-plane 下放 0.8 m 未接地退出。161307-ground 下放 1.1 m 接地，默认 ORT 线程下 11 s 仅 221 步，仿真平均 241.7 Hz。改为每个 CPU session 单线程。161423-flat 552 步，499.8 Hz，站立指令后 3 s 仍向前。161535-stop 低速后 6 s 仍移动，161653-longstop 延长等待后停稳。162315-shortstep 仅前进 1 s 后同样有长滑行。全保留。
+- 16:25 正式 runs/20261217-162428-fullflat，52bb8f648883b808a41efa2c123a6f12e955dc7a。DURATION=26 TAG=fullflat bash reproduction/episode.sh。吊架接地后释放，站立→前进→左45→前进→高速→站立，1302 次，499.9 Hz。末秒水平速度中位 0.008 m/s。方向指令有效，但未证明跟踪精度。停车过程位移很大，不满足即时制动。每轮启动全新进程和历史，初始站立多轮复现。仿真侧 100 Hz 记录 qpos、qvel、ctrl、接触，策略侧 50 Hz 记录 DDS 状态、动作、目标。真实世界坐标取自 MuJoCo，Unitree 状态接口将位置和线速度填零。
+- 同一提交开始保存实际 ONNX 输入并逐帧检查独热编码及上一次动作。自动化中相机线程退出时自行释放 EGL；消费端关闭但不删除生产者的共享内存。未修改 Holosoma、ONNX、PD、物理或推理频率。视频从同一轮 scene.mjb 与实测 qpos 离线渲染，含释放前 2 s，非参考动作。
