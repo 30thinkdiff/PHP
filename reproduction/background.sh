@@ -26,5 +26,17 @@ if [[ $mode == resume ]]; then
   test -f "$b/latest/gates.ok"
   if [[ -f "$b/latest/PAUSE" ]]; then mv "$b/latest/PAUSE" "$b/latest/resumed-$(date +%s)"; fi
 fi
-screen -dmS php48 bash "$PWD/reproduction/background.sh" worker "$mode"
-echo "screen php48 requested; see $b/worker.log and $b/latest/progress.txt"
+# Keep the screen pty open in a parent shell while the worker redirects
+# all three streams. A successful screen fork alone does not prove startup.
+bytes=$(stat -c %s "$b/worker.log" 2>/dev/null || echo 0)
+screen -dmS php48 bash -c 'bash "$1" worker "$2"; rc=$?; exit "$rc"' php48 "$PWD/reproduction/background.sh" "$mode"
+for ((i=0;i<40;i++)); do
+  sleep .25
+  if [[ -s "$b/worker.log" ]] && (( $(stat -c %s "$b/worker.log") > bytes )) &&
+       screen -ls | grep -q '[.]php48[[:space:]]'; then
+    echo "php48 worker started; see $b/worker.log and $b/latest/progress.txt"
+    exit 0
+  fi
+done
+echo "Cannot confirm php48 worker startup. Check screen -ls and $b/worker.log" >&2
+exit 1
