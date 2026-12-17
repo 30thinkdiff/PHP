@@ -51,3 +51,11 @@
 
 ## 17:01–17:05 吊架诊断
 同一 seed 42、26 s 指令、两份官方 ONNX，0ce9ef8 对照测试。原始模式下关闭吊架后仍有约 224 N 上拉，清力后没有。已更正旧结论。新 sim.jsonl 在第八列追加躯干所受外加力与扭矩，接触仍为第七列。首批三轮 meta 的命令与 GPU 行之间换行错误，精确命令见 gantry.md，输出格式已修正。三轮数值检查通过，脚本默认清力且验收逐帧检查。修复后只重跑了平地和默认场，GUI 清力适配及原单障碍矩阵尚未复验。17:04:55 GPU 0 MiB。
+
+## 2026-12-17 修复后批次 b20261217_211714（北京时间）
+
+- 48 轮，24 个条件 × 种子 42、43。先验收平地与标准障碍，再独立运行其余 46 轮。前两轮计入总数。物理、模型、通信、时间、视频核验失败会中止。正式实验中未通过障碍、偏离等属于任务结果，照常记录。review_tilt 需人工看视频区分俯身与跌倒。站立末态不等于整轮成功。
+- 17:38 的初测中，38 cm 轮偏离中心，且策略退出段错误。17:43 再试，释放通信接口时仍报退出码 139。保留两个旧批次，不将其混入正式批次，也不能将新批次第一次越障通过当成可重复成功率。清理顺序改为等仿真端完全结束后再销毁策略侧通信对象。尚未取得原生堆栈，根因未确证。
+- 21:13 平地物理与策略均正常退出，FFmpeg 在后台终端读输入时挂起。独立重新解码 702 帧，校验视频 SHA、实际 ONNX 重放及物理记录后复用，原 SHA 342aec505e4284f643d3ac91982aadb9a58d7b37。停车 1.21 s，仿真 500.00 Hz，策略 50.00 Hz。第二轮及后续使用 08824c0f3d83cd3315609ee0195069688501deaa，禁用后台标准输入。38 cm 轮 9.12 s 达到通行条件，351 帧，仿真 500.00 Hz，策略 49.99 Hz。两轮残力均为零，首段水平漂移约 2.2 cm。21:17:55 自动进入第 3 轮。此处仅为启动快照。
+- AutoDL 的 /root/autodl-tmp/php/batches/b20261217_211714 含 plan.json、实时 progress.txt、status.json、每轮 completed.jsonl、累计 results.csv 和 report.md。计划在 batches/latest，汇总随每轮完成更新，原始记录在 runs/各轮目录。ETA 采用最近最多 8 轮扣除设定时长后的开销中位数。运行中勿切换服务器代码或手动启动仿真。单个后台阶段限 70 分钟，余盘低于 5 GiB 不启动下一轮，结束不自动关机。
+- 在本机 /home/hhd/robot-lab/outputs/php-autodl-38794 执行 ./progress.sh 查看一次、./progress.sh watch 每 10 秒刷新、./progress.sh results 查看结果、./progress.sh video 2 播放第 2 轮、./progress.sh pause 请求下一轮前暂停。退出 watch 不影响远端。SSH 已登录时也可直接 cat /root/autodl-tmp/php/batches/latest/progress.txt。主动暂停后，确认无异常，在 /root/autodl-tmp/php/src 执行 bash reproduction/background.sh resume。遇 ERROR 先查 error.txt、单轮日志和进程状态，不盲目重跑。
