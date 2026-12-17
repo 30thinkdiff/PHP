@@ -21,7 +21,7 @@ case $TERRAIN in
 esac
 if [[ -n ${POSE:-} ]]; then
   read -r x y z qx qy qz qw <<<"$POSE"
-  args+=(--robot.init-state.pos "$x" "$y" "$z" --robot.init-state.rot "$qx" "$qy" "$qz" "$qw")
+  args+=(--robot.init-state.pos "[$x,$y,$z]" --robot.init-state.rot "[$qx,$qy,$qz,$qw]")
   echo "$POSE" >"$EPISODE/pose"
 fi
 {
