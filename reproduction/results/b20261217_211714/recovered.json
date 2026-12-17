@@ -1,0 +1,5 @@
+{
+  "source": "20261217-211318-b20261217_211318_01_flat_439788",
+  "sha": "342aec505e4284f643d3ac91982aadb9a58d7b37",
+  "reason": "post-render ffmpeg tty timeout, MP4 independently decoded"
+}

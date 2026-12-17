@@ -1,0 +1,11 @@
+{
+  "state": "DONE",
+  "pid": 95168,
+  "heartbeat": 1797515842.270552,
+  "done": 48,
+  "total": 48,
+  "eta_seconds": null,
+  "current": {},
+  "detail": "全部完成，结果见 report.md 和 results.csv",
+  "updated": "2026-12-17 21:57:22"
+}

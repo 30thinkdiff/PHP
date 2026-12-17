@@ -1,0 +1,1082 @@
+{
+  "created": "2026-12-17 21:17:14",
+  "sha": "bba2215ae7a7abd33db9e49e0b8d7975c734ca94",
+  "submodule": "4a0bf04cde5930af5ed59da797568d32be972525",
+  "cases": [
+    {
+      "name": "flat",
+      "duration": 26,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ],
+        [
+          4,
+          0,
+          "left_45"
+        ],
+        [
+          5,
+          0,
+          "forward"
+        ],
+        [
+          6,
+          1,
+          "forward"
+        ],
+        [
+          8,
+          1,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "base",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "stand",
+      "duration": 10,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "stop",
+      "duration": 15,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ],
+        [
+          5,
+          0,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "restart",
+      "duration": 18,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ],
+        [
+          4,
+          0,
+          "stand"
+        ],
+        [
+          8,
+          0,
+          "right_45"
+        ],
+        [
+          9,
+          0,
+          "forward"
+        ],
+        [
+          11,
+          0,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "faststop",
+      "duration": 16,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          1,
+          "forward"
+        ],
+        [
+          6,
+          1,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "course",
+      "duration": 32,
+      "terrain": "default",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "fastcourse",
+      "duration": 32,
+      "terrain": "default",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          1,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "h20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.2_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "h58",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.58_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "h76",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.76_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "x20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x2.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "x30",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x3.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "x35",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x3.5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "x40",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x4.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "fast",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          1,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "left",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "left_45"
+        ],
+        [
+          2.55,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "late",
+      "duration": 13,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          3,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "yawp10",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 0.08715574274765817 0.9961946980917455",
+      "yaw": 10,
+      "seed": 42
+    },
+    {
+      "name": "yawm10",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 -0.08715574274765817 0.9961946980917455",
+      "yaw": -10,
+      "seed": 42
+    },
+    {
+      "name": "yawp20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 0.17364817766693033 0.984807753012208",
+      "yaw": 20,
+      "seed": 42
+    },
+    {
+      "name": "yawm20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 -0.17364817766693033 0.984807753012208",
+      "yaw": -20,
+      "seed": 42
+    },
+    {
+      "name": "asset58",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/climb_58.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "asset76",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/climb_76.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 42
+    },
+    {
+      "name": "flat",
+      "duration": 26,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ],
+        [
+          4,
+          0,
+          "left_45"
+        ],
+        [
+          5,
+          0,
+          "forward"
+        ],
+        [
+          6,
+          1,
+          "forward"
+        ],
+        [
+          8,
+          1,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "base",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "stand",
+      "duration": 10,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "stop",
+      "duration": 15,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ],
+        [
+          5,
+          0,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "restart",
+      "duration": 18,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ],
+        [
+          4,
+          0,
+          "stand"
+        ],
+        [
+          8,
+          0,
+          "right_45"
+        ],
+        [
+          9,
+          0,
+          "forward"
+        ],
+        [
+          11,
+          0,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "faststop",
+      "duration": 16,
+      "terrain": "plane",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          1,
+          "forward"
+        ],
+        [
+          6,
+          1,
+          "stand"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "course",
+      "duration": 32,
+      "terrain": "default",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "fastcourse",
+      "duration": 32,
+      "terrain": "default",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          1,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "h20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.2_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "h58",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.58_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "h76",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.76_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "x20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x2.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "x30",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x3.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "x35",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x3.5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "x40",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x4.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "fast",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          1,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "left",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "left_45"
+        ],
+        [
+          2.55,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "late",
+      "duration": 13,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          3,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "yawp10",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 0.08715574274765817 0.9961946980917455",
+      "yaw": 10,
+      "seed": 43
+    },
+    {
+      "name": "yawm10",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 -0.08715574274765817 0.9961946980917455",
+      "yaw": -10,
+      "seed": 43
+    },
+    {
+      "name": "yawp20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 0.17364817766693033 0.984807753012208",
+      "yaw": 20,
+      "seed": 43
+    },
+    {
+      "name": "yawm20",
+      "duration": 12,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "0 0 0.8 0 0 -0.17364817766693033 0.984807753012208",
+      "yaw": -20,
+      "seed": 43
+    },
+    {
+      "name": "asset58",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/climb_58.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    },
+    {
+      "name": "asset76",
+      "duration": 16,
+      "terrain": "/root/autodl-tmp/php/runs/meshes/climb_76.obj",
+      "commands": [
+        [
+          0,
+          0,
+          "stand"
+        ],
+        [
+          2,
+          0,
+          "forward"
+        ]
+      ],
+      "pose": "",
+      "yaw": 0,
+      "seed": 43
+    }
+  ],
+  "assets": {
+    "/root/autodl-tmp/php/student/depth_backbone.onnx": "5b22466a218944e3b0ab0f4f82a910e3eec35375ee03e7fb94eb65fa88431b56",
+    "/root/autodl-tmp/php/student/student.onnx": "e426c4206181d511b838c76efc48e43636299b76cb5a15183977011589931628",
+    "/root/autodl-tmp/php/src/thirdparty/holosoma/src/holosoma/holosoma/data/terrains/terrain.obj": "efb6a1775b04179af0eee50ad6a514a5db12ebad72a51a4992c044a5c4b85cb5",
+    "/root/autodl-tmp/php/runs/meshes/climb_58.obj": "aacee0b1b84028c80f8d1e562194ae4eb4cbefc15ef05e365110d6bcba1590fa",
+    "/root/autodl-tmp/php/runs/meshes/climb_76.obj": "1da43bec029f8cc81000a2d10c1b280fcc8080932a393886c3f807f497d0ed16",
+    "/root/autodl-tmp/php/runs/meshes/h0.2_x5.obj": "7c4f50ba8cfb9fb8f10def8beab3a45f582119b4c0648c13418897fc9306fa5b",
+    "/root/autodl-tmp/php/runs/meshes/h0.38_x2.obj": "267f71e1594f4b6d549fd57056b0e45f6bf3da84a3fea5c47c5551ce6f7dbae7",
+    "/root/autodl-tmp/php/runs/meshes/h0.38_x3.5.obj": "a8350f7520e87518c1a8fa3d8ff73b9bce78bfec8d3f3f7e086da72b97ff5197",
+    "/root/autodl-tmp/php/runs/meshes/h0.38_x3.obj": "eae9eaa9941f3cec65ed8265a65ab3886f6e58af944f91fc802378d999077bd6",
+    "/root/autodl-tmp/php/runs/meshes/h0.38_x4.obj": "756051b81eb0c501c39bd400e84dd0a9277a6d41a7d03c6c05fc59fcafc2650a",
+    "/root/autodl-tmp/php/runs/meshes/h0.38_x5.obj": "a17551afbac59ca9a5971ed9fed24379afdc97d41517373a306c8fb9f94eb016",
+    "/root/autodl-tmp/php/runs/meshes/h0.58_x5.obj": "7b7bf9073381a332ca6c5194d13aa44a5642b37554b39c05b18d5f440de4b554",
+    "/root/autodl-tmp/php/runs/meshes/h0.76_x5.obj": "53d381f9936be7e69ef713b953d950844b550b2eb4bbee668a050de8f71e9610"
+  }
+}

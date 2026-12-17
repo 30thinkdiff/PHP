@@ -59,3 +59,29 @@
 - 21:13 平地物理与策略均正常退出，FFmpeg 在后台终端读输入时挂起。独立重新解码 702 帧，校验视频 SHA、实际 ONNX 重放及物理记录后复用，原 SHA 342aec505e4284f643d3ac91982aadb9a58d7b37。停车 1.21 s，仿真 500.00 Hz，策略 50.00 Hz。第二轮及后续使用 08824c0f3d83cd3315609ee0195069688501deaa，禁用后台标准输入。38 cm 轮 9.12 s 达到通行条件，351 帧，仿真 500.00 Hz，策略 49.99 Hz。两轮残力均为零，首段水平漂移约 2.2 cm。21:17:55 自动进入第 3 轮。此处仅为启动快照。
 - AutoDL 的 /root/autodl-tmp/php/batches/b20261217_211714 含 plan.json、实时 progress.txt、status.json、每轮 completed.jsonl、累计 results.csv 和 report.md。计划在 batches/latest，汇总随每轮完成更新，原始记录在 runs/各轮目录。ETA 采用最近最多 8 轮扣除设定时长后的开销中位数。运行中勿切换服务器代码或手动启动仿真。单个后台阶段限 70 分钟，余盘低于 5 GiB 不启动下一轮，结束不自动关机。
 - 在本机 /home/hhd/robot-lab/outputs/php-autodl-38794 执行 ./progress.sh 查看一次、./progress.sh watch 每 10 秒刷新、./progress.sh results 查看结果、./progress.sh video 2 播放第 2 轮、./progress.sh pause 请求下一轮前暂停。退出 watch 不影响远端。SSH 已登录时也可直接 cat /root/autodl-tmp/php/batches/latest/progress.txt。主动暂停后，确认无异常，在 /root/autodl-tmp/php/src 执行 bash reproduction/background.sh resume。遇 ERROR 先查 error.txt、单轮日志和进程状态，不盲目重跑。
+
+## 第 43 轮进程异常与恢复
+
+2026-12-17 21:49:03，批次 b20261217_211714 在 42/48 停机保护。首次第 43 轮 yawp10，seed 43，初始 yaw +10°，38 cm 单箱。仿真已写入 sim_closed，策略日志在 closing policy transport 后报 SIGSEGV，Python 栈指向 08824c0 的 reproduction/hooks.py 第 179 行，正在清空 unitree_interface。该版本 pybind 对象没有公开 close 方法。等待仿真端退出仍无法完全避免此问题，未取得 C++ 栈确认内部原因。
+
+- 保留 runs/20261217-214829-b20261217_211714_43_yawp10_432963 和批次下 incident_43_432963。事后仅运行 metrics.py、verify.py。有效记录 12.0169 秒，601 步，轨迹判定 pass，50 个样本的 ONNX 重放最大绝对差为零。该进程退出码为 139，不计入 48 轮。
+- bba2215 仅在独立的批量仿真策略子进程内持有原生句柄，等深度采集停止、仿真退出、官方入口正常返回、记录落盘后调用 os._exit(0)，由操作系统回收进程资源，跳过 Python 的退出回调及原生析构。父进程须同时确认返回标记及零退出码，才写 policy_closed。无异常捕获放行。该处理限定于一次一进程的 Sim2Sim，不用于真机或进程内连续重置。
+- 保存原计划、异常信息与已验收记录，仅变更计划的运行 SHA。21:53:17 在 src 用下列命令继续，第 43 轮同一配置重跑 9.056 秒越障，策略 50.0023 Hz，仿真 500.0063 Hz，释放后残力 0 N，视频 352 帧，正常退出。全部执行结果按每行实际 SHA 追溯。
+- 现场启动命令为 `screen -dmS php48 bash -c 'bash reproduction/background.sh worker resume; echo exit=$?; sleep 4'`。旧版直接启动 screen 偶发没有 worker 日志就退出。c752305 让父 shell 保持终端，并检查会话和新增日志，使用隔离的模拟 worker 验证，未额外启动机器人实验。新批次从 src 执行 `bash reproduction/background.sh start`，暂停后用 `bash reproduction/background.sh resume`，错误时先核实原因及代码版本。已有批次完成后无需再次启动。
+
+## 48 轮验收记录
+
+正式批次含 24 种条件，各用种子 42、43。第 1 轮使用 342aec5，第 2～42 轮使用 08824c0，第 43～48 轮使用 bba2215。相同配置的物理结果仍可能受实时调度差异影响。前 42 行与停机时的备份逐字节一致。48 个视频的 SHA-256 均与生成时一致，合计 20976 帧。每轮独立重放 50 个采样点，合计 2400 个，最大绝对差 0，使用 CPUExecutionProvider。批次硬件检查、通信、推理、渲染和记录均完成。
+
+| 场景 | 轮数 | 自动判据 |
+|---|---:|---|
+| 平地 | 10 | {'stable_end': 10} |
+| 单障碍 | 34 | {'pass': 21, 'review_tilt': 5, 'off_line': 8} |
+| 官方连续地形 | 4 | {'review_tilt': 2, 'off_line': 2} |
+
+- 仿真频率 498.94～502.88 Hz，策略 49.85～50.01 Hz。各轮推理 P95 的中位数 4.41 ms。起步前水平漂移最大 4.91 cm，释放后最大残力 0.0 N。
+- 单轮采样峰值的最大值为 GPU 221 MiB、进程树 RSS 1358 MiB。各轮 CPU 核心占用中位数的中位数 1.32 核。资源监测覆盖闭环阶段，每约 0.5 秒采样，不含后处理视频的峰值。
+- 有效轮次累计耗时约 36.3 分钟，按 1.48 元/小时折算约 0.89 元。此值不含异常、排查、环境准备和实例等待，实际按平台账单。完整记录见 [逐轮指标](results/b20261217_211714/results.csv)、[实验计划](results/b20261217_211714/plan.json) 与 [逐轮复核](results/b20261217_211714/audit.json)。
+- 平地 stable_end 只说明末态。单障碍和连续地形采用原有 metrics.py 判据。off_line 代表在障碍中心横截面越界。review_tilt 需要回看实际运动。该算法会将一次倾斜后的其他障碍标为 fell_before，在攀爬时可能过于保守。连续场景的 32 秒窗口未要求规定时间内完成 12 个障碍，不能推导出完整路线成功率。
+- 38 cm 单箱初始偏航 +10°、+20° 合计通过 4/4，−10°、−20° 合计偏离 4/4。样本很少，后续可配对检查进场横向位移、实际航向、脚接触相位和相机视野。不能据此判断策略存在固定左右偏差。
+- 在数据盘 src 目录执行 `../envs/hsmujoco/bin/python ../batches/b20261217_211714/audit_batch.py ../batches/b20261217_211714` 可重新审计。脚本也随结果分支提供。原始文件及视频均留在数据盘。
