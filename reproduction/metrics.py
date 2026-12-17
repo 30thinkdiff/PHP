@@ -16,7 +16,6 @@ def summarize(d):
     upright=1-2*(q[:,4]**2+q[:,5]**2)
     falling=(q[:,2]<.4)|(upright<.25)
     falls=np.flatnonzero(np.convolve(falling.astype(int),np.ones(25),mode="valid")>=25)
-    contact=np.array([len(x[-1]) for x in s])
     dp=np.array([x[:7] for x in p])
     cmd=dp[:,2].astype(int)
     change=np.flatnonzero(np.diff(cmd)!=0)+1
@@ -28,6 +27,10 @@ def summarize(d):
         a=q[sl]
         segments.append(dict(command=int(cmd[start]),t=dp[start,1],xy=a[0,:2].tolist(),
             delta=(a[-1,:2]-a[0,:2]).tolist(),vxy0=v[sl][0,:2].tolist(),median_speed=np.median(speed[sl])))
+    floor_ids={i for i in range(m.ngeom) if m.geom_bodyid[i]==0 and m.geom(i).name=="floor"}
+    feet={i for i in range(m.ngeom) if "ankle_roll" in m.body(m.geom_bodyid[i]).name}
+    grounded=np.array([any((i in floor_ids and j in feet) or (j in floor_ids and i in feet)
+                           for i,j,_ in x[-1]) for x in s])
     obstacles=[]
     for g in range(m.ngeom):
         if m.geom_bodyid[g]!=0 or m.geom_type[g]!=mj.mjtGeom.mjGEOM_MESH: continue
@@ -55,7 +58,7 @@ def summarize(d):
             elif not len(exit_frames): status="incomplete"
             else:
                 j=exit_frames[0]
-                landing=np.flatnonzero((np.arange(len(q))>=j)&(contact>0)&(q[:,2]<1.12)&(upright>.7))
+                landing=np.flatnonzero((np.arange(len(q))>=j)&grounded&(q[:,2]<1.12)&(upright>.7))
                 if len(falls) and falls[0]<=j+100: status="fall"
                 elif not len(landing) or landing[0]+100>=len(q): status="unconfirmed"
                 elif np.any(falling[landing[0]:landing[0]+100]): status="unstable"
