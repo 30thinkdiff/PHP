@@ -35,3 +35,13 @@ motions/
 
 # User-specific optional service configuration
 .env.local
+
+# AutoDL runtime outputs
+/envs/
+/cache/
+/student/
+/runs/
+/logs/
+*.mp4
+*.onnx
+*.npz
