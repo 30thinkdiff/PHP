@@ -8,7 +8,7 @@ mkdir -p "$b"
 if [[ ${1:-} == worker ]]; then
   source reproduction/env.sh
   php_egl
-  exec >>"$b/worker.log" 2>&1
+  exec </dev/null >>"$b/worker.log" 2>&1
   date -Is
   python scripts/download_assets.py student --destination "$W/student" --verify
   runner=("$W/envs/hsmujoco/bin/python" reproduction/batch.py)

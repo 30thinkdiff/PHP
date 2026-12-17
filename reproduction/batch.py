@@ -137,6 +137,24 @@ def run(b,phase):
     rows=[json.loads(x) for x in (b/'completed.jsonl').read_text().splitlines()] if (b/'completed.jsonl').exists() else []
     cases=spec['cases']
     end=2 if phase=='gate' else len(cases)
+    if phase=='gate' and not rows and os.environ.get("PHP_RECOVER_FLAT"):
+        folder=Path(os.environ["PHP_RECOVER_FLAT"]).resolve()
+        require(folder.parent==root/'runs' and (folder/'done').is_file(),'invalid prior record')
+        prior=base/folder.name.split('-')[2].split('_01_flat_')[0]
+        old=json.loads((prior/'plan.json').read_text())
+        require(old['cases'][0]==cases[0] and old['assets']==spec['assets'],'prior plan/asset mismatch')
+        require((folder/'meta').read_text().splitlines()[1]==old['sha'], 'prior SHA mismatch')
+        require((folder/'verification.json').is_file() and (folder/'video.sha256').is_file(),
+                'only a completed, verified rollout is eligible for offline video recovery')
+        row=evaluate_case(folder,cases[0],0)
+        require(row['sha']==old['sha'],'unexpected recovered SHA')
+        row['elapsed']=round((folder/'physics.mp4').stat().st_mtime - (folder/'hsmujoco.txt').stat().st_mtime,2)
+        write(b/'recovered.json',json.dumps(dict(source=folder.name,sha=row['sha'],
+              reason='post-render ffmpeg tty timeout, MP4 independently decoded'),indent=2))
+        write(b/'completed.jsonl',json.dumps(row)+'\n')
+        rows.append(row)
+        publish(b,rows)
+        print(now(),'verified existing flat rollout',folder.name,flush=True)
     if phase!='gate':
         require(len(rows)>=2 and (b/'gates.ok').exists(),'preflight has not passed')
     if len(rows)>=end: return
@@ -163,7 +181,7 @@ def run(b,phase):
             checkpoint(b,spec,rows,current,'RUNNING',f'正在启动，日志 {log.name}')
             with log.open('w') as stream:
                 proc=sp.Popen(['timeout','-k','8',str(case['duration']+130),'bash','reproduction/run.sh'],
-                    stdout=stream,stderr=sp.STDOUT,env=env)
+                    stdin=sp.DEVNULL,stdout=stream,stderr=sp.STDOUT,env=env)
                 while proc.poll() is None:
                     if not folder and log.stat().st_size:
                         line=log.read_text(errors='replace').splitlines()[0]
