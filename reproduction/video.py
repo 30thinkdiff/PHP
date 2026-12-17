@@ -20,7 +20,7 @@ writer = ff.write_frames(str(p/"physics.mp4"),(960,540),fps=25,codec="libx264",q
 writer.send(None)
 try:
     with mj.Renderer(m,height=540,width=960) as renderer:
-        for _,t,_,q,v,ctrl,_ in rows[max(0,start-200)::4]:
+        for _,t,_,q,v,ctrl,*_ in rows[max(0,start-200)::4]:
             d.time,d.qpos[:],d.qvel[:],d.ctrl[:] = t,q,v,ctrl
             mj.mj_forward(m,d)
             cam.lookat[:] = [q[0]+.6,q[1],max(.65,q[2])]

@@ -12,6 +12,8 @@ duration = float(os.environ["DURATION"])
 
 def instrument_sim():
     import mujoco as mj
+    import gantry_guard
+    gantry_guard.install()
     from holosoma.utils.sim_utils import DirectSimulation
     from holosoma.simulator.mujoco.command_registry import CommandRegistry
 
@@ -34,6 +36,7 @@ def instrument_sim():
         if sim.headless and sim.viewer is None:
             sim.render = lambda: None  # viewer-only no-op that logs at 60 Hz
         gantry = sim.virtual_gantry
+        body = int(sim.body_ids[gantry.body_link_id])
         keys = CommandRegistry(sim)
         assert gantry.enabled and abs(model.opt.timestep-.002)<1e-8
         mj.mj_saveModel(model,str(out/"scene.mjb"))
@@ -62,7 +65,7 @@ def instrument_sim():
                             lower = data.time + .15
                 contacts = [[int(c.geom1),int(c.geom2),float(c.dist)] for c in data.contact]
                 f.write(json.dumps([now,data.time,gantry.enabled,data.qpos.tolist(),data.qvel.tolist(),
-                                    data.ctrl.tolist(),contacts],separators=(",",":"))+"\n")
+                                    data.ctrl.tolist(),contacts,data.xfrc_applied[body].tolist()],separators=(",",":"))+"\n")
                 if (out/"done").exists(): raise KeyboardInterrupt
             sim.simulate_at_each_physics_step = tracked
             (out/"ready").touch()

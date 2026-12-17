@@ -12,6 +12,11 @@ case "${1:-}" in
     flock -n 9 || exit 2
     ulimit -c 0
     echo $$ >"$W/cache/viewer.pid"
+    python() {
+      if [[ $1 == */run_sim.py ]]; then command python "$PHP/reproduction/gantry_guard.py" "$@"
+      else command python "$@"; fi
+    }
+    export -f python
     exec "$VGL/bin/vglrun" -d egl bash run_php_sim.sh ;;
   policy)
     test -f /dev/shm/depth_img_shm

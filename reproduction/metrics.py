@@ -30,7 +30,7 @@ def summarize(d):
     floor_ids={i for i in range(m.ngeom) if m.geom_bodyid[i]==0 and m.geom(i).name=="floor"}
     feet={i for i in range(m.ngeom) if "ankle_roll" in m.body(m.geom_bodyid[i]).name}
     grounded=np.array([any((i in floor_ids and j in feet) or (j in floor_ids and i in feet)
-                           for i,j,_ in x[-1]) for x in s])
+                           for i,j,_ in x[6]) for x in s])
     obstacles=[]
     # World-X box score is undefined for the bundled Y-oriented slope.
     slope="terrain_slope.obj" in (d/"meta").read_text()
@@ -47,7 +47,7 @@ def summarize(d):
         cross=np.flatnonzero(q[:,0]>=center[0])
         k=cross[0] if len(cross) else None
         near=(q[:,0]>=lo[0]-.2)&(q[:,0]<=hi[0]+.2)
-        hit=sorted({m.body(m.geom_bodyid[j if i==g else i]).name for x in s for i,j,_ in x[-1] if g in (i,j)})
+        hit=sorted({m.body(m.geom_bodyid[j if i==g else i]).name for x in s for i,j,_ in x[6] if g in (i,j)})
         exit_frames=np.flatnonzero(q[:,0]>hi[0]+.25)
         status="unreached"
         passed=None
