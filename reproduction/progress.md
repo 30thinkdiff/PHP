@@ -17,3 +17,7 @@
 - 官方 run_php_sim.sh 选 G1 半球手、Classic 500 Hz、机身 D435i。depth_shm_plugin.py 以 10 Hz 异步渲染 60×106，替换无效值，裁去顶部 2 行及左右各 4 列，限制 0.3–3 m，双三次抗锯齿缩放 58×87。再限制上界，低于 0.15 m 视为空洞设为 3 m，(d-0.3)/2.7-0.5，约 ±0.5，下侧允许插值过冲。深度共享内存 depth_img_shm 为 float32 [1,1,58,87]。
 - run_php_inference.sh 使用 lo 上的 Unitree 接口，50 Hz。depth_distillation.py 取最新帧 depth_image [1,58,87]，即使 depth_obs 队列容量为 3，导出模型仅吃一帧。编码得 32 维向量。actor_obs 历史长度 1，按顺序拼接上次裁剪动作 29（起始零）、基座角速度 3、相对默认关节角 29、关节速度 29、躯干坐标系重力 3。再拼 15 维独热指令和视觉向量得到 obs [1,140]，另传全零 time_step [1,1]。仅 actions 驱动机器人，其他六项输出不参与控制。
 - 站立 0，低速的前、左45、左90、右45、右90 对应 1–5，高速对应 6–10，后退均为 11。12–14 未用。切换模式后重新发方向。模型与机器人关节名顺序一致，动作裁剪到 ±100，保留模型序作为下一次反馈，按机器人序乘逐关节缩放（本次均 1）再加默认角和偏移。配置 PD 增益优先于 ONNX 元数据。初始化 stiff hold 另用启动姿态与增益。
+
+## P0 / GUI 验收通过
+- 15:51 安装结束，16:10 恢复会话后复查 logs/deps。uv pip check 两侧分别 221、76 项兼容。仿真 MuJoCo 3.17.0、Torch 2.6.0+cpu，推理 pin 4.1.0、far-unitree-sdk 0.1.6。版本约束取自实机 freeze，未在第二台机器重装。
+- 16:25 VirtualGL 单测通过仍不足以证明 GLFW 可用。初次 GUI 失败原因是直接启动 Xvnc 时缺少 -dridir。试过 3.2.1 和 libxfont2，最终保留 AutoDL 推荐 2.2.5，显式传 Mesa DRI 路径。DISPLAY=:4，127.0.0.1:5904，SSH 15904 实测 RFB 003.008。VirtualGL EGL 显示 RTX 3090，官方窗口 853×533，10 Hz 深度线程和物理循环正常。证据 logs/vnc4、windows、gui4。未安装桌面，未改驱动。

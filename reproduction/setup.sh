@@ -17,8 +17,8 @@ export UV_HTTP_TIMEOUT=120
 sim=envs/hsmujoco/bin/python
 inf=envs/hsinference/bin/python
 uv pip install --python "$sim" 'torch==2.6.0+cpu' --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
-uv pip install --python "$sim" -e "$H/src/holosoma[unitree]" mujoco mujoco-python-viewer imageio-ffmpeg psutil 'torch==2.6.0+cpu'
-uv pip install --python "$inf" -e "$H/src/holosoma_inference[unitree]" psutil
+uv pip install --python "$sim" -c "$PHP/reproduction/hsmujoco.txt" -e "$H/src/holosoma[unitree]" mujoco mujoco-python-viewer imageio-ffmpeg psutil 'torch==2.6.0+cpu'
+uv pip install --python "$inf" -c "$PHP/reproduction/hsinference.txt" -e "$H/src/holosoma_inference[unitree]" psutil
 if [[ -d student ]]; then
   python src/scripts/download_assets.py student --destination "$W/student" --verify
 else

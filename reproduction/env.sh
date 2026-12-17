@@ -9,7 +9,7 @@ export TV="$W/cache/tv/opt/TurboVNC/bin" VGL="$W/cache/vgl/opt/VirtualGL"
 export XAUTHORITY="$W/cache/xauth" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONUNBUFFERED=1
 php_gui() {
-  export DISPLAY=:1 LD_LIBRARY_PATH="$W/cache/vgl/usr/lib:${LD_LIBRARY_PATH:-}"
+  export DISPLAY=:4 LD_LIBRARY_PATH="$W/cache/vgl/usr/lib:${LD_LIBRARY_PATH:-}"
   unset MUJOCO_GL PYOPENGL_PLATFORM
 }
 php_egl() {

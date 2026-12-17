@@ -17,10 +17,10 @@ if [[ ${1:-} == install ]]; then
 fi
 if ! xdpyinfo >/dev/null 2>&1; then
   touch "$XAUTHORITY"
-  xauth add :1 . "$(openssl rand -hex 16)"
+  xauth add :4 . "$(openssl rand -hex 16)"
   test -s cache/secret || openssl rand -base64 6 >cache/secret
   "$TV/vncpasswd" -f <cache/secret >cache/passwd
-  nohup "$TV/Xvnc" :1 -localhost -nolisten tcp -auth "$XAUTHORITY" -geometry 1280x800 -depth 24 -rfbauth "$W/cache/passwd" -rfbport 5901 >logs/vnc 2>&1 </dev/null &
+  nohup "$TV/Xvnc" :4 -dridir /usr/lib/x86_64-linux-gnu/dri -localhost -nolisten tcp -auth "$XAUTHORITY" -geometry 1280x800 -depth 24 -rfbauth "$W/cache/passwd" -rfbport 5904 >logs/vnc4 2>&1 </dev/null &
   sleep 2
 fi
 xdpyinfo | grep dimensions
